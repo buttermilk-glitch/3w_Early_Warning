@@ -1,0 +1,42 @@
+flowchart TD
+  S([Mulai, 27 Des]):::term --> A01["A0. Unduh 3W dan verifikasi jumlah file"]
+  A01 --> A02["Jalankan run_audit.py"]
+  A02 --> Q1{"Angka sama dengan<br/>PROTOCOL.md bagian 2?"}:::dec
+  Q1 -- Tidak --> F1["Buka issue audit-beda,<br/>catat commit 3W"]:::warn --> A02
+  Q1 -- Ya --> A03[/"Bagikan subset dev 20 instance<br/>ke B dan C (28 Des)"/]:::io
+  A03 --> A11["A1. Uji kausalitas pada instance asli"]
+  A11 --> Q2{"Keluaran sebelum titik potong<br/>identik?"}:::dec
+  Q2 -- Tidak --> F2["Cari langkah yang melihat ke depan"]:::warn --> A11
+  Q2 -- Ya --> A12[/"Umumkan format cache v0 (9 Jan)"/]:::io
+  A12 --> A13["Pilih sensor dari fold training,<br/>bandingkan normalisasi instance dan global"]
+  A13 --> A21["A2. make_splits.py dengan 5 seed"]
+  A21 --> Q3{"Tiap sumur satu fold dan<br/>cakupan dibaca bertiga?"}:::dec
+  Q3 -- Tidak --> A21
+  Q3 -- Ya --> A22[/"split_manifest_v1.csv,<br/>tag protocol-v1 (13 Jan)"/]:::io
+  A22 --> A31["A3. Lengkapi uji kasus tepi metrik"]
+  A31 --> Q4{"Semua baris tabel kasus tepi<br/>punya uji?"}:::dec
+  Q4 -- Tidak --> A31
+  Q4 -- Ya --> A32["Nilai prediksi EWMA dev dari B<br/>(integrasi pertama A dan B)"]
+  A32 --> A33[/"evaluate_predictions.py,<br/>laporan audit (19 Jan)"/]:::io
+  A33 --> A41["A4. CI, kunci versi, README diuji orang luar"]
+  A41 --> Q5{"Fondasi stabil: audit, split,<br/>window, metrik teruji?"}:::dec
+  Q5 -- Tidak --> A41
+  Q5 -- Ya --> G11["G1. Pair 60 menit dengan C,<br/>salin lstm.yaml jadi gru.yaml"]
+  G11 --> G12["Latih GRU fold 0"]
+  G12 --> Q6{"GRU belajar<br/>(loss validasi turun)?"}:::dec
+  Q6 -- Tidak --> F6["Periksa learning rate dulu,<br/>bukan arsitektur"]:::warn --> G12
+  Q6 -- Ya --> G13["Latih 5 fold x 3 seed"]
+  G13 --> G2["G2. Tuning 8 trial per fold,<br/>ablation satu skala vs multi-skala"]
+  G2 --> G3["G3. Ukur parameter dan latensi<br/>LSTM vs GRU di mesin yang sama"]
+  G3 --> A8["A8. Alat uji ketahanan:<br/>sensor hilang, beku, derau"]
+  A8 --> O[/"File prediksi GRU dan tabel efisiensi<br/>diserahkan ke B (13 Feb)"/]:::io
+  O --> E([Selesai]):::term
+
+classDef io fill:#e8f1fb,stroke:#2a6fc2,color:#0b2545;
+classDef dec fill:#fff4d6,stroke:#b07d00,color:#3d2b00;
+classDef term fill:#e6f5ec,stroke:#1f8a4c,color:#0d3b22;
+classDef a fill:#e8f1fb,stroke:#2a6fc2,color:#0b2545;
+classDef b fill:#e6f5ec,stroke:#1f8a4c,color:#0d3b22;
+classDef c fill:#efe9fb,stroke:#6a4bc4,color:#24124d;
+classDef s fill:#f1f1ee,stroke:#77776f,color:#222;
+classDef warn fill:#fde8e6,stroke:#c0392b,color:#5a140d;

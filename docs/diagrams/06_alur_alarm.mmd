@@ -1,0 +1,29 @@
+flowchart TD
+  P[/"Deret p_event tiap 10 detik<br/>(dari metode mana pun)"/]:::io --> F{"Saringan operasi aktif<br/>pada detik ini?"}:::dec
+  F -- Ya --> Z["Skor dianggap 0"] --> T
+  F -- Tidak --> T{"p_event >= theta?"}:::dec
+  T -- Tidak --> R["Hitungan berturut-turut = 0"] --> P
+  T -- Ya --> C["Hitungan + 1"]
+  C --> K{"Hitungan >= k?"}:::dec
+  K -- Tidak --> P
+  K -- Ya --> ON["Alarm menyala"]
+  ON --> G{"Jarak ke keluaran menyala<br/>sebelumnya <= 10 menit?"}:::dec
+  G -- Ya --> EX["Perpanjang episode yang sama"]
+  G -- Tidak --> NEW["Episode baru<br/>waktu alarm = awal episode"]
+  EX --> M
+  NEW --> M{"Awal episode<br/>berada di fase apa?"}:::dec
+  M -- "Normal" --> FA["Alarm palsu"]:::warn
+  M -- "Transient" --> OK["Alarm sah: hitung delay dan lead time"]:::b
+  M -- "Steady" --> LATE["Terlambat: kejadian terlewat"]:::warn
+  M -- "Tanpa label" --> IG{"Masih menyala saat<br/>label normal?"}:::dec
+  IG -- Ya --> FA
+  IG -- Tidak --> SK["Diabaikan"]
+
+classDef io fill:#e8f1fb,stroke:#2a6fc2,color:#0b2545;
+classDef dec fill:#fff4d6,stroke:#b07d00,color:#3d2b00;
+classDef term fill:#e6f5ec,stroke:#1f8a4c,color:#0d3b22;
+classDef a fill:#e8f1fb,stroke:#2a6fc2,color:#0b2545;
+classDef b fill:#e6f5ec,stroke:#1f8a4c,color:#0d3b22;
+classDef c fill:#efe9fb,stroke:#6a4bc4,color:#24124d;
+classDef s fill:#f1f1ee,stroke:#77776f,color:#222;
+classDef warn fill:#fde8e6,stroke:#c0392b,color:#5a140d;

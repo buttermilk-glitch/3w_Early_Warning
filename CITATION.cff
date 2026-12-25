@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Bila memakai kode ini, kutip seperti di bawah. Untuk data, kutip makalah 3W Dataset 2.0.0."
+title: "3w-early-warning: event-level evaluation of early warnings on the Petrobras 3W dataset"
+type: software
+authors:
+  - name: "ISI NAMA TIM SETELAH LOMBA SELESAI (jangan isi nama universitas sebelum final)"
+version: 0.1.0
+date-released: 2026-12-25
+license: Apache-2.0
+references:
+  - type: article
+    title: "3W Dataset 2.0.0: a realistic and public dataset with rare undesirable real events in oil wells"
+    authors:
+      - family-names: "Vargas"
+        given-names: "Ricardo Emanuel Vaz"
+    year: 2025
+    identifiers:
+      - type: other
+        value: "arXiv:2507.01048"

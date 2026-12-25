@@ -1,0 +1,34 @@
+flowchart LR
+  subgraph S0["Sesi 0 (26 Des, bertiga)"]
+    K["Kontrak antarmuka<br/>contracts.py"]:::s
+    W["Walking skeleton<br/>SKELETON OK"]:::s
+    M["Tiruan: data sintetis,<br/>aliran probabilitas, model dummy"]:::s
+    DV["Subset dev<br/>20 instance real"]:::s
+  end
+  subgraph LA["Lajur A: data dan evaluasi"]
+    A0["A0 audit ulang<br/>27-28 Des"]:::a --> A1["A1 preprocessing,<br/>cache v0 (9 Jan)"]:::a --> A2["A2 split resmi<br/>protocol-v1 (13 Jan)"]:::a --> A3["A3 metrik v1<br/>(19 Jan)"]:::a --> A4["A4 CI, README"]:::a --> G["G1-G3 GRU<br/>28 Jan-14 Feb"]:::a
+  end
+  subgraph LB["Lajur B: baseline dan alarm"]
+    B0["B0 alarm pada<br/>aliran sintetis"]:::b --> B1["B1 EWMA<br/>pada dev"]:::b --> B3["B3 ambang<br/>pada anggaran"]:::b --> B2["B2 RF<br/>dev lalu 5 fold"]:::b --> B4["B4 saringan"]:::b --> B7["B6-B7 kalibrasi,<br/>tabel, figur"]:::b
+  end
+  subgraph LC["Lajur C: model sekuens"]
+    C0["C0 GPU dan<br/>train sintetis"]:::c --> C1["C1 dataset malas<br/>pada dev"]:::c --> C2["C2 loop latih,<br/>ukur GPU-jam"]:::c --> C3["C3 LSTM<br/>5 fold"]:::c --> C4["C4-C8 tuning,<br/>ablation"]:::c
+  end
+  S0 --> A0 & B0 & C0
+  A1 -. "cache v0" .-> C1
+  A2 == "split resmi" ==> B2
+  A2 == "split resmi" ==> C3
+  B1 -. "prediksi dev" .-> A3
+  C3 == "skrip dan konfigurasi" ==> G
+  C3 == "prediksi LSTM" ==> B7
+  G == "prediksi GRU" ==> B7
+  B7 --> R["results-v1<br/>17 Feb"]:::s --> F["Slide, video,<br/>kirim 26 Feb"]:::s
+
+classDef io fill:#e8f1fb,stroke:#2a6fc2,color:#0b2545;
+classDef dec fill:#fff4d6,stroke:#b07d00,color:#3d2b00;
+classDef term fill:#e6f5ec,stroke:#1f8a4c,color:#0d3b22;
+classDef a fill:#e8f1fb,stroke:#2a6fc2,color:#0b2545;
+classDef b fill:#e6f5ec,stroke:#1f8a4c,color:#0d3b22;
+classDef c fill:#efe9fb,stroke:#6a4bc4,color:#24124d;
+classDef s fill:#f1f1ee,stroke:#77776f,color:#222;
+classDef warn fill:#fde8e6,stroke:#c0392b,color:#5a140d;

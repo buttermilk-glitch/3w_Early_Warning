@@ -1,0 +1,26 @@
+# GRU: sama persis dengan lstm.yaml kecuali cell_type. Pemilik: A
+name: gru
+method: seq
+cell_type: gru             # lstm | gru  <- SATU-SATUNYA beda antara LSTM dan GRU
+data: data/3W/dataset
+manifest: data/split_manifest_v1.csv
+out: results
+seeds: [0, 1, 2]
+norm_mode: instance
+hidden: 64
+short_layers: 2
+long_layers: 1
+dropout: 0.2
+sensor_dropout: 0.1
+use_long: true             # false = ablation satu skala
+multitask: true            # false = hanya kepala kejadian (ablation 3)
+train_step_s: 30
+max_normal_per_instance: 400
+batch_size: 256
+lr: 0.001
+epochs: 30
+patience: 5
+filters: [none, sensor, oracle]
+budgets: [0.5, 1, 2]
+max_burden: 0.05
+n_boot: 2000

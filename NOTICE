@@ -1,0 +1,16 @@
+3w-early-warning
+Kode di repo ini berlisensi Apache License 2.0 (lihat LICENSE).
+
+Data
+----
+Proyek ini memakai 3W Dataset 2.0.0 milik Petrobras, berlisensi Creative Commons Attribution 4.0
+International (CC BY 4.0). Data TIDAK disertakan di repo ini. Sumber: https://github.com/petrobras/3W
+Figshare: https://doi.org/10.6084/m9.figshare.29205836.v1
+
+Tabel di results/ (metadata_instances.csv, audit_summary.md, split_candidate_v0.csv) adalah turunan
+dari data tersebut dan disebarkan dengan atribusi yang sama. Perubahan yang dibuat: perhitungan
+ringkasan per instance (durasi fase, kondisi sensor) dan pembagian fold per sumur.
+
+Kutip makalah dataset bila memakai data:
+Vargas, R. E. V. dkk. "3W Dataset 2.0.0: a realistic and public dataset with rare undesirable real
+events in oil wells." arXiv:2507.01048 (2025). Versi jurnal: lihat docs/references.md.

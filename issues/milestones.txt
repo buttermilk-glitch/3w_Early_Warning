@@ -1,0 +1,7 @@
+M0 Abstrak dan Sesi 0|2027-01-05
+M1 Toolkit v1 (sebelum pengumuman finalis)|2027-01-19
+M2 Kasus final dan keputusan arah|2027-01-27
+M3 Eksperimen penuh|2027-02-14
+M4 Bekukan hasil dan paket final|2027-02-27
+M5 Latihan dan hari final|2027-03-20
+ML Lanjutan (opsional)|2027-02-20

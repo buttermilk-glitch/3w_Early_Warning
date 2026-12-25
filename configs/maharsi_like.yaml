@@ -1,0 +1,14 @@
+# Model sekelas Maharsi dkk. (2025) di bawah protokol kita. Pemilik: C (tugas C7)
+# Sumber konfigurasi [terverifikasi dari PDF makalah, 25 Des 2026]: 1 lapis LSTM 50 unit, dropout 0,2,
+# keluaran sigmoid (biner), 4 fitur, window 120 detik. Epoch, batch, learning rate tidak disebut di makalah.
+name: maharsi_like
+method: seq
+cell_type: lstm
+sensors: [P-TPT, T-TPT, P-MON-CKP, T-JUS-CKP]
+hidden: 50
+short_layers: 1
+use_long: false
+multitask: false
+short_len: 120
+dropout: 0.2
+manifest: data/split_manifest_v1.csv

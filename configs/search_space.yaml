@@ -1,0 +1,8 @@
+# Ruang pencarian tuning. DITULIS SEBELUM tuning dijalankan dan tidak diubah sesudahnya.
+# Sama untuk LSTM (C4) dan GRU (G2). 8 trial per fold, tujuan: loss validasi sumur fold dalam.
+n_trials_per_fold: 8
+minutes_per_trial: 10
+space:
+  hidden: [32, 64, 96]
+  dropout: [0.1, 0.2, 0.3]
+  lr: [0.0003, 0.001]

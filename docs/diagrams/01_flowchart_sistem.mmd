@@ -1,0 +1,36 @@
+flowchart TD
+  S([Mulai]):::term --> I[/"Input: Petrobras 3W 2.0.0<br/>2.228 instance, 1 Hz, 27 sensor"/]:::io
+  I --> AU["Audit dan penetapan peran instance<br/>lead_time 48, censored 59, no_onset 375,<br/>normal 594, unlabeled_event 43"]
+  AU --> SP["Split per sumur, 5 fold (40 sumur)<br/>uji hanya data real"]
+  SP --> K["Fold uji k = 1"]
+  K --> IN["Bagi sisa sumur: 2 bagian training, 1 bagian validasi"]
+  IN --> PR["Preprocessing kausal<br/>forward fill, indikator missing dan frozen,<br/>normalisasi (statistik dari training)"]
+  PR --> W["Window multi-skala<br/>180 detik pada 1 Hz + 360 ringkasan per menit"]
+  W --> M{"Metode"}:::dec
+  M --> M1["EWMA"] & M2["Random Forest"] & M3["LSTM"] & M4["GRU"]
+  M1 & M2 & M3 & M4 --> T["Latih di sumur training<br/>(model dalam: early stopping dan kalibrasi di validasi)"]
+  T --> PF[/"File prediksi tiap 10 detik<br/>p_event dan p_class, validasi dan uji"/]:::io
+  PF --> F["Saringan operasi: none, sensor, oracle"]
+  F --> CV["Kurva (theta, k) di sumur VALIDASI"]
+  CV --> Q{"Ada (theta, k) dengan<br/>alarm palsu <= anggaran<br/>dan beban alarm <= 5%?"}:::dec
+  Q -- Ya --> FR["Bekukan theta dan k"]
+  Q -- Tidak --> NA["Catat: anggaran tidak tercapai"]:::warn
+  FR --> AL["Alarm di sumur UJI: persistence k,<br/>gabung episode"]
+  AL --> ME["Metrik kejadian: lead time, detection delay,<br/>alarm palsu per sumur-hari, terlewat"]
+  ME --> QM{"Semua metode dan<br/>anggaran selesai?"}:::dec
+  NA --> QM
+  QM -- Tidak --> M
+  QM -- Ya --> QK{"k = 5?"}:::dec
+  QK -- "Tidak, k = k + 1" --> IN
+  QK -- Ya --> G["Gabung prediksi out-of-fold<br/>bootstrap per sumur, label indikatif"]
+  G --> O[/"Output: tabel per kelas, kurva trade-off,<br/>ablation, file prediksi"/]:::io
+  O --> E([Selesai]):::term
+
+classDef io fill:#e8f1fb,stroke:#2a6fc2,color:#0b2545;
+classDef dec fill:#fff4d6,stroke:#b07d00,color:#3d2b00;
+classDef term fill:#e6f5ec,stroke:#1f8a4c,color:#0d3b22;
+classDef a fill:#e8f1fb,stroke:#2a6fc2,color:#0b2545;
+classDef b fill:#e6f5ec,stroke:#1f8a4c,color:#0d3b22;
+classDef c fill:#efe9fb,stroke:#6a4bc4,color:#24124d;
+classDef s fill:#f1f1ee,stroke:#77776f,color:#222;
+classDef warn fill:#fde8e6,stroke:#c0392b,color:#5a140d;

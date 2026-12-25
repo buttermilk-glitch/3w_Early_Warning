@@ -1,0 +1,40 @@
+flowchart TD
+  S([Mulai, 27 Des]):::term --> C01["C0. Siapkan Colab dan Kaggle,<br/>pip install, make test"]
+  C01 --> C02["train_seq.py --synthetic di GPU"]
+  C02 --> Q1{"Loss turun pada<br/>data sintetis?"}:::dec
+  Q1 -- Tidak --> F1["Periksa instalasi dan versi torch"]:::warn --> C02
+  Q1 -- Ya --> C03["Baca backbone.py, cetak bentuk tensor tiap blok,<br/>hitung parameter dengan tangan"]
+  C03 --> C11["C1. Dataset malas dari subset dev,<br/>sampler seimbang per kelas dan sumur"]
+  C11 --> Q2{"Porsi kelas per batch<br/>seimbang?"}:::dec
+  Q2 -- Tidak --> C12["Atur batas window normal per instance"] --> C11
+  Q2 -- Ya --> C13["Augmentasi: derau, skala,<br/>sensor beku dan kosong"]
+  C13 --> C21["C2. Uji kewarasan 1:<br/>latih pada 2 instance"]
+  C21 --> Q3{"Loss mendekati nol?"}:::dec
+  Q3 -- Tidak --> F3["Bug di label atau loss:<br/>periksa y_event, y_class, mask"]:::warn --> C21
+  Q3 -- Ya --> C22["Uji kewarasan 2: label diacak,<br/>loss validasi tidak boleh turun"]
+  C22 --> C23["Latih pada dev train: bobot kelas,<br/>focal loss, early stopping di sumur val"]
+  C23 --> C24["Ukur detik per 1.000 batch di T4,<br/>hitung GPU-jam untuk 5 fold x 3 seed"]
+  C24 --> Q4{"Estimasi <= kuota GPU?"}:::dec
+  Q4 -- Tidak --> C25["Kurangi: window normal,<br/>lalu hidden, lalu seed"]:::warn --> C24
+  Q4 -- Ya --> Q5{"Cache A1 dan split A2<br/>sudah ada?"}:::dec
+  Q5 -- Belum --> C26["Lanjut dengan cache v0<br/>dan split dev"] --> Q5
+  Q5 -- Sudah --> C31["C3. Latih per fold di Kaggle:<br/>3 seed, simpan checkpoint terbaik"]
+  C31 --> C32["Pasang temperature scaling<br/>di sumur validasi"]
+  C32 --> C33[/"Inferensi tiap 10 detik pada val dan uji,<br/>rata-rata 3 seed, tulis file prediksi"/]:::io
+  C33 --> Q6{"Lolos check_prediction_frame<br/>dan run_cv --predictions-only?"}:::dec
+  Q6 -- Tidak --> C33
+  Q6 -- Ya --> C34["Serah terima ke A: pair 60 menit,<br/>A menjalankan GRU fold 0"]
+  C34 --> C4["C4. Tuning: 8 trial per fold,<br/>ruang pencarian ditulis dulu"]
+  C4 --> C8["C8. Ablation: multi-skala, simulasi,<br/>kanal missing, multi-task"]
+  C8 --> C6["C6. Streaming: mode exact<br/>harus sama dengan batch"]
+  C6 --> O[/"Prediksi LSTM final, tabel ablation,<br/>angka latensi (15 Feb)"/]:::io
+  O --> E([Selesai]):::term
+
+classDef io fill:#e8f1fb,stroke:#2a6fc2,color:#0b2545;
+classDef dec fill:#fff4d6,stroke:#b07d00,color:#3d2b00;
+classDef term fill:#e6f5ec,stroke:#1f8a4c,color:#0d3b22;
+classDef a fill:#e8f1fb,stroke:#2a6fc2,color:#0b2545;
+classDef b fill:#e6f5ec,stroke:#1f8a4c,color:#0d3b22;
+classDef c fill:#efe9fb,stroke:#6a4bc4,color:#24124d;
+classDef s fill:#f1f1ee,stroke:#77776f,color:#222;
+classDef warn fill:#fde8e6,stroke:#c0392b,color:#5a140d;

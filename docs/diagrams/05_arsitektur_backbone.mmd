@@ -1,0 +1,26 @@
+flowchart LR
+  subgraph IN["Masukan pada detik t (hanya masa lalu)"]
+    XS[/"x_short<br/>180 detik x 60 kanal<br/>nilai, missing, frozen"/]:::io
+    XL[/"x_long + mask<br/>360 menit x 80 kanal<br/>mean, std, kemiringan, missing"/]:::io
+  end
+  XS --> SD["Sensor dropout 10%<br/>(hanya training)"] --> P1["Linear 60 ke 64<br/>ReLU, dropout"]
+  P1 --> R1["RNN searah 2 lapis<br/>cell_type: LSTM atau GRU"]:::c
+  R1 --> N1["Residual + LayerNorm"] --> A1["Pooling atensi"]
+  XL --> P2["Linear 80 ke 64<br/>ReLU, dropout"] --> R2["RNN searah 1 lapis<br/>cell_type: LSTM atau GRU"]:::c
+  R2 --> N2["Residual + LayerNorm"] --> A2["Pooling atensi ber-mask"]
+  A1 --> CAT["Gabung 128"] 
+  A2 --> CAT
+  CAT --> MLP["Linear 128, ReLU, dropout"]
+  MLP --> H1["Kepala kejadian<br/>p_event"]:::b
+  MLP --> H2["Kepala kelas<br/>10 kelas"]:::b
+  MLP --> H3["Kepala fase<br/>normal, transient, steady"]:::b
+  MLP --> H4["Kepala waktu<br/>menit menuju steady"]:::b
+
+classDef io fill:#e8f1fb,stroke:#2a6fc2,color:#0b2545;
+classDef dec fill:#fff4d6,stroke:#b07d00,color:#3d2b00;
+classDef term fill:#e6f5ec,stroke:#1f8a4c,color:#0d3b22;
+classDef a fill:#e8f1fb,stroke:#2a6fc2,color:#0b2545;
+classDef b fill:#e6f5ec,stroke:#1f8a4c,color:#0d3b22;
+classDef c fill:#efe9fb,stroke:#6a4bc4,color:#24124d;
+classDef s fill:#f1f1ee,stroke:#77776f,color:#222;
+classDef warn fill:#fde8e6,stroke:#c0392b,color:#5a140d;

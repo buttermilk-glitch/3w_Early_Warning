@@ -1,0 +1,14 @@
+# EWMA control chart, lima fold resmi. Pemilik: B
+name: ewma
+method: ewma
+data: data/3W/dataset
+manifest: data/split_manifest_v1.csv   # dibuat A di milestone A2
+out: results
+seed: 2027
+norm_mode: instance        # instance | global (ablation 9)
+lam: 0.01
+limit: 3.0
+filters: [none, sensor, oracle]
+budgets: [0.5, 1, 2]       # alarm palsu per sumur-hari
+max_burden: 0.05           # porsi waktu normal dengan alarm menyala
+n_boot: 2000

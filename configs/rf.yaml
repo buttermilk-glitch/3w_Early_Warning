@@ -1,0 +1,15 @@
+# Random Forest fitur window, lima fold resmi. Pemilik: B
+name: rf
+method: rf
+data: data/3W/dataset
+manifest: data/split_manifest_v1.csv
+out: results
+seed: 2027
+norm_mode: instance
+train_step_s: 60           # window training tiap 60 detik (prediksi tetap tiap 10 detik)
+n_estimators: 300
+min_samples_leaf: 20
+filters: [none, sensor, oracle]
+budgets: [0.5, 1, 2]
+max_burden: 0.05
+n_boot: 2000
